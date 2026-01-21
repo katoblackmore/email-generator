@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Email Signature Generator</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Email Signature Generator</h1>
+        <p class="sub">
+          Похоже на HubSpot: шаблон → поля → live-preview → копирование.
+          Важно: почтовики (особенно iOS) могут по-своему “перекрашивать” подпись в dark mode.
+        </p>
+      </div>
+      <div class="topActions">
+        <button id="howBtn" class="pill" type="button"><span class="dot"></span>How to install</button>
+        <button id="copyRichBtn" class="primary" type="button">Copy signature</button>
+        <button id="copyHtmlBtn" type="button">Copy source code</button>
+      </div>
+    </header>
+
+    <!-- LEFT: builder -->
+    <section class="card">
+      <p class="panelTitle">Builder</p>
+
+      <div class="grid">
+        <div class="field">
+          <label for="template">Template</label>
+          <select id="template">
+            <option value="classic">Classic (logo left)</option>
+            <option value="stacked">Stacked (logo top)</option>
+            <option value="compact">Compact (no logo)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="accent">Accent color</label>
+          <input id="accent" type="color" value="#9a6b4f" />
+        </div>
+
+        <div class="field">
+          <label for="logoUrl">Logo URL</label>
+          <div class="inputWrap">
+            <input id="logoUrl" placeholder="https://example.com/logo.png" />
+            <button class="clearBtn" data-clear="logoUrl" type="button" aria-label="Clear">×</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="website">Website</label>
+          <div class="inputWrap">
+            <input id="website" placeholder="https://example.com" />
+            <button class="clearBtn" data-clear="website" type="button" aria-label="Clear">×</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="name">Full name</label>
+          <div class="inputWrap">
+            <input id="name" placeholder="Jane Doe" autocomplete="name" />
+            <button class="clearBtn" data-clear="name" type="button" aria-label="Clear">×</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="title">Job title</label>
+          <div class="inputWrap">
+            <input id="title" placeholder="Product Designer" autocomplete="organization-title" />
+            <button class="clearBtn" data-clear="title" type="button" aria-label="Clear">×</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="company">Company</label>
+          <div class="inputWrap">
+            <input id="company" placeholder="Company Inc." autocomplete="organization" />
+            <button class="clearBtn" data-clear="company" type="button" aria-label="Clear">×</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <div class="inputWrap">
+            <input id="email" placeholder="name@company.com" inputmode="email" autocomplete="email" />
+            <button class="clearBtn" data-clear="email" type="button" aria-label="Clear">×</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone</label>
+          <div class="inputWrap">
+            <input id="phone" placeholder="+380 67 123 45 67" inputmode="tel" autocomplete="tel" />
+            <button class="clearBtn" data-clear="phone" type="button" aria-label="Clear">×</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="mobile">Mobile</label>
+          <div class="inputWrap">
+            <input id="mobile" placeholder="+380 50 000 00 00" inputmode="tel" />
+            <button class="clearBtn" data-clear="mobile" type="button" aria-label="Clear">×</button>
+          </div>
+        </div>
+
+        <div class="field" style="grid-column:1/-1">
+          <label for="address">Address</label>
+          <div class="inputWrap">
+            <input id="address" placeholder="Kyiv, Ukraine" autocomplete="street-address" />
+            <button class="clearBtn" data-clear="address" type="button" aria-label="Clear">×</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="linkedin">LinkedIn</label>
+          <div class="inputWrap">
+            <input id="linkedin" placeholder="https://linkedin.com/in/username" />
+            <button class="clearBtn" data-clear="linkedin" type="button" aria-label="Clear">×</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="twitter">X / Twitter</label>
+          <div class="inputWrap">
+            <input id="twitter" placeholder="@handle or https://x.com/handle" />
+            <button class="clearBtn" data-clear="twitter" type="button" aria-label="Clear">×</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ctaText">CTA text</label>
+          <div class="inputWrap">
+            <input id="ctaText" placeholder="Book a call" />
+            <button class="clearBtn" data-clear="ctaText" type="button" aria-label="Clear">×</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="ctaUrl">CTA URL</label>
+          <div class="inputWrap">
+            <input id="ctaUrl" placeholder="https://cal.com/username" />
+            <button class="clearBtn" data-clear="ctaUrl" type="button" aria-label="Clear">×</button>
+          </div>
+        </div>
+
+        <div class="field" style="grid-column:1/-1">
+          <label>Photo (optional)</label>
+          <div class="fileRow">
+            <input id="photoFile" type="file" accept="image/*" />
+            <button id="removePhoto" type="button">Remove photo</button>
+            <span class="fileHint">Лучше квадрат 256×256+. Вставляется как inline base64.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rowButtons">
+        <button id="fillDemo" type="button">Fill demo</button>
+        <button id="clearAll" type="button">Clear all</button>
+        <button id="downloadHtml" type="button">Download .html</button>
+      </div>
+    </section>
+
+    <!-- RIGHT: preview -->
+    <section class="card">
+      <div class="previewControls">
+        <p class="panelTitle" style="margin:0">Preview</p>
+        <div class="toggle">
+          <span>Dark preview</span>
+          <div id="switch" class="switch" role="switch" aria-checked="false" tabindex="0" data-on="false">
+            <div class="knob"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="previewShell">
+        <div id="previewBg" class="previewBg">
+          <div id="preview"></div>
+        </div>
+      </div>
+
+      <div class="note">
+        “Copy signature” пытается скопировать как <b>text/html</b> (богатая вставка).
+        “Copy source code” — копирует строку HTML.
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="modal" class="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modalHead">
+        <h2 id="modalTitle">How to install</h2>
+        <button id="closeModal" class="close" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="steps">
+        <div class="stepCard">
+          <p class="stepTitle">Gmail (web)</p>
+          <ol>
+            <li>Нажми <b>Copy signature</b>.</li>
+            <li>Gmail → Settings → <b>See all settings</b> → Signature.</li>
+            <li>Create new → вставь в поле подписи (Ctrl/Cmd+V).</li>
+            <li>Внизу <b>Save changes</b>.</li>
+          </ol>
+        </div>
+        <div class="stepCard">
+          <p class="stepTitle">macOS Mail</p>
+          <ol>
+            <li>Mail → Settings/Preferences → <b>Signatures</b>.</li>
+            <li>Создай новую → вставь (лучше сначала попробовать <b>Copy signature</b>).</li>
+            <li>Если стили не подтянулись — попробуй <b>Copy source code</b> и вставку через HTML-редактор/обходной путь.</li>
+          </ol>
+        </div>
+        <div class="stepCard">
+          <p class="stepTitle">iOS Mail</p>
+          <ol>
+            <li>iOS часто режет HTML при вставке.</li>
+            <li>Обход: отправь себе письмо с подписью (из Gmail/desktop), потом скопируй подпись из письма.</li>
+            <li>Settings → Mail → Signature → вставь.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    const els = {
+      template: $("template"),
+      accent: $("accent"),
+      logoUrl: $("logoUrl"),
+      website: $("website"),
+      name: $("name"),
+      title: $("title"),
+      company: $("company"),
+      email: $("email"),
+      phone: $("phone"),
+      mobile: $("mobile"),
+      address: $("address"),
+      linkedin: $("linkedin"),
+      twitter: $("twitter"),
+      ctaText: $("ctaText"),
+      ctaUrl: $("ctaUrl"),
+      photoFile: $("photoFile"),
+      removePhoto: $("removePhoto"),
+
+      preview: $("preview"),
+      previewBg: $("previewBg"),
+      switch: $("switch"),
+
+      howBtn: $("howBtn"),
+      modal: $("modal"),
+      closeModal: $("closeModal"),
+
+      copyRichBtn: $("copyRichBtn"),
+      copyHtmlBtn: $("copyHtmlBtn"),
+      downloadHtml: $("downloadHtml"),
+
+      fillDemo: $("fillDemo"),
+      clearAll: $("clearAll"),
+      toast: $("toast"),
+    };
+
+    let photoDataUrl = ""; // inline base64 (может быть тяжелым для подписи)
+
+    function esc(s){
+      return String(s || "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function normalizeUrl(u){
+      const v = (u || "").trim();
+      if(!v) return "";
+      if(/^https?:\/\//i.test(v)) return v;
+      return "https://" + v;
+    }
+
+    function normalizeHandleToUrl(value, base){
+      const v = (value || "").trim();
+      if(!v) return "";
+      if(/^https?:\/\//i.test(v)) return v;
+      const handle = v.replace(/^@+/, "").replace(/\s+/g,"");
+      if(!handle) return "";
+      return base + handle;
+    }
+
+    function handleLabel(value){
+      const v = (value || "").trim();
+      if(!v) return "";
+      if(/^https?:\/\//i.test(v)){
+        try{
+          const u = new URL(v);
+          const seg = u.pathname.split("/").filter(Boolean)[0] || "";
+          return seg ? ("@" + seg.replace(/^@+/,"")) : v;
+        }catch{ return v; }
+      }
+      const h = v.replace(/^@+/, "").replace(/\s+/g,"");
+      return h ? ("@" + h) : "";
+    }
+
+    function has(v){ return !!String(v || "").trim(); }
+
+    function buildContactLine({email, phone, mobile, accent}){
+      const parts = [];
+      if(email){
+        parts.push(`<a href="mailto:${esc(email)}" style="color:${esc(accent)}; text-decoration:none;">${esc(email)}</a>`);
+      }
+      if(phone){
+        parts.push(`<span style="color:#111827;">${esc(phone)}</span>`);
+      }
+      if(mobile){
+        parts.push(`<span style="color:#111827;">${esc(mobile)}</span>`);
+      }
+      if(!parts.length) return "";
+      return `
+        <div style="font-size:12px; margin:8px 0 0 0; color:#111827;">
+          ${parts.join(`<span style="color:#9ca3af;"> &nbsp;•&nbsp; </span>`)}
+        </div>
+      `.trim();
+    }
+
+    function buildCTA({ctaText, ctaUrl, accent}){
+      if(!ctaText || !ctaUrl) return "";
+      return `
+        <div style="margin:10px 0 0 0;">
+          <a href="${esc(ctaUrl)}"
+             style="display:inline-block; background:${esc(accent)}; color:#ffffff; text-decoration:none; font-size:12px;
+                    padding:7px 10px; border-radius:10px;">
+            ${esc(ctaText)}
+          </a>
+        </div>
+      `.trim();
+    }
+
+    function buildLogo(logoUrl, website){
+      const l = (logoUrl || "").trim();
+      const w = (website || "").trim();
+      if(!l) return "";
+      const href = w ? normalizeUrl(w) : "";
+      const img = `<img src="${esc(l)}" alt="Logo" width="120" style="display:block; border:0; outline:none; text-decoration:none; width:120px; height:auto;" />`;
+      if(href){
+        return `<a href="${esc(href)}" style="text-decoration:none;">${img}</a>`;
+      }
+      return img;
+    }
+
+    function buildPhotoCircle(dataUrl){
+      if(!dataUrl) return "";
+      return `
+        <img src="${esc(dataUrl)}" alt="Photo" width="56" height="56"
+             style="display:block; width:56px; height:56px; border-radius:999px; object-fit:cover; border:0;" />
+      `.trim();
+    }
+
+    function buildSignatureHTML(data){
+      const accent = data.accent || "#9a6b4f";
+      const template = data.template || "classic";
+
+      const website = normalizeUrl(data.website);
+      const logo = buildLogo(data.logoUrl, website);
+      const photo = buildPhotoCircle(data.photoDataUrl);
+
+      const linkedinUrl = normalizeUrl(data.linkedinUrl);
+      const twitterUrl = normalizeHandleToUrl(data.twitter, "https://x.com/");
+      const twitterLabel = handleLabel(data.twitter);
+
+      const name = data.name || "Your Name";
+      const title = data.title || "Title";
+      const company = data.company || "Company";
+
+      const contactLine = buildContactLine({
+        email: data.email,
+        phone: data.phone,
+        mobile: data.mobile,
+        accent
+      });
+
+      const address = has(data.address) ? `
+        <div style="font-size:12px; color:#6b7280; margin:6px 0 0 0;">
+          ${esc(data.address)}
+        </div>
+      `.trim() : "";
+
+      const socials = (() => {
+        const items = [];
+        if(twitterUrl){
+          items.push(`<a href="${esc(twitterUrl)}" style="color:${esc(accent)}; text-decoration:none;">${esc(twitterLabel || "X")}</a>`);
+        }
+        if(linkedinUrl){
+          items.push(`<a href="${esc(linkedinUrl)}" style="color:${esc(accent)}; text-decoration:none;">LinkedIn</a>`);
+        }
+        if(!items.length) return "";
+        return `
+          <div style="font-size:12px; margin:8px 0 0 0;">
+            ${items.join(`<span style="color:#9ca3af;"> &nbsp;•&nbsp; </span>`)}
+          </div>
+        `.trim();
+      })();
+
+      const cta = buildCTA({ ctaText: data.ctaText, ctaUrl: normalizeUrl(data.ctaUrl), accent });
+
+      if(template === "compact"){
+        return `
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; font-family: Arial, Helvetica, sans-serif; line-height:1.2; color:#111827;">
+  <tr>
+    <td style="padding:0;">
+      <div style="font-size:14px; font-weight:700; margin:0; padding:0;">${esc(name)}</div>
+      <div style="font-size:12px; color:#6b7280; margin:4px 0 0 0; padding:0;">${esc(title)} · ${esc(company)}</div>
+      ${contactLine}
+      ${socials}
+      ${address}
+      ${cta}
+    </td>
+  </tr>
+</table>`.trim();
+      }
+
+      if(template === "stacked"){
+        return `
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; font-family: Arial, Helvetica, sans-serif; line-height:1.2; color:#111827;">
+  ${logo ? `
+  <tr>
+    <td style="padding:0 0 10px 0;">${logo}</td>
+  </tr>` : ``}
+  <tr>
+    <td style="padding:0;">
+      <div style="font-size:14px; font-weight:700; margin:0; padding:0;">${esc(name)}</div>
+      <div style="font-size:12px; color:#6b7280; margin:4px 0 0 0; padding:0;">${esc(title)} · ${esc(company)}</div>
+      ${contactLine}
+      ${socials}
+      ${address}
+      ${cta}
+    </td>
+  </tr>
+</table>`.trim();
+      }
+
+      return `
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse; font-family: Arial, Helvetica, sans-serif; line-height:1.2; color:#111827;">
+  <tr>
+    ${(photo || logo) ? `
+    <td valign="top" style="padding:0 12px 0 0;">
+      ${photo ? photo : logo}
+    </td>` : ``}
+    <td valign="top" style="padding:0;">
+      ${logo && photo ? `<div style="margin:0 0 10px 0;">${logo}</div>` : ``}
+      <div style="font-size:14px; font-weight:700; margin:0; padding:0;">${esc(name)}</div>
+      <div style="font-size:12px; color:#6b7280; margin:4px 0 0 0; padding:0;">${esc(title)} · ${esc(company)}</div>
+      ${contactLine}
+      ${socials}
+      ${address}
+      ${cta}
+    </td>
+  </tr>
+</table>`.trim();
+    }
+
+    function getData(){
+      return {
+        template: els.template.value,
+        accent: els.accent.value || "#9a6b4f",
+        logoUrl: els.logoUrl.value.trim(),
+        website: els.website.value.trim(),
+        name: els.name.value.trim(),
+        title: els.title.value.trim(),
+        company: els.company.value.trim(),
+        email: els.email.value.trim(),
+        phone: els.phone.value.trim(),
+        mobile: els.mobile.value.trim(),
+        address: els.address.value.trim(),
+        linkedinUrl: els.linkedin.value.trim(),
+        twitter: els.twitter.value.trim(),
+        ctaText: els.ctaText.value.trim(),
+        ctaUrl: els.ctaUrl.value.trim(),
+        photoDataUrl
+      };
+    }
+
+    function updateClearButtons(){
+      document.querySelectorAll(".inputWrap").forEach(w=>{
+        const input = w.querySelector("input");
+        if(!input) return;
+        w.classList.toggle("hasValue", !!input.value.trim());
+      });
+    }
+
+    function render(){
+      const html = buildSignatureHTML(getData());
+      els.preview.innerHTML = html;
+      updateClearButtons();
+    }
+
+    function showToast(msg){
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(()=>els.toast.classList.remove("show"), 1700);
+    }
+
+    async function copyAsRichHTML(html){
+      if(navigator.clipboard && window.ClipboardItem){
+        const blobHtml = new Blob([html], {type:"text/html"});
+        const blobText = new Blob([html], {type:"text/plain"});
+        const item = new ClipboardItem({"text/html": blobHtml, "text/plain": blobText});
+        await navigator.clipboard.write([item]);
+        return true;
+      }
+      return false;
+    }
+
+    async function copyText(text){
+      if(navigator.clipboard?.writeText){
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly","");
+      ta.style.position="fixed";
+      ta.style.left="-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try{
+        document.execCommand("copy");
+        return true;
+      }finally{
+        document.body.removeChild(ta);
+      }
+    }
+
+    async function onCopySignature(){
+      const html = buildSignatureHTML(getData());
+      try{
+        const ok = await copyAsRichHTML(html);
+        if(ok){
+          showToast("Copied signature (HTML).");
+        }else{
+          await copyText(html);
+          showToast("Copied (fallback as text).");
+        }
+      }catch{
+        showToast("Copy failed.");
+      }
+    }
+
+    async function onCopySource(){
+      const html = buildSignatureHTML(getData());
+      try{
+        await copyText(html);
+        showToast("Copied source code.");
+      }catch{
+        showToast("Copy failed.");
+      }
+    }
+
+    function openModal(){
+      els.modal.classList.add("show");
+      els.modal.setAttribute("aria-hidden","false");
+    }
+    function closeModal(){
+      els.modal.classList.remove("show");
+      els.modal.setAttribute("aria-hidden","true");
+    }
+
+    function setDarkPreview(on){
+      els.switch.dataset.on = String(on);
+      els.switch.setAttribute("aria-checked", String(on));
+      els.previewBg.classList.toggle("dark", !!on);
+    }
+
+    function toggleDark(){
+      const on = els.switch.dataset.on === "true";
+      setDarkPreview(!on);
+    }
+
+    function downloadHtmlFile(){
+      const html = buildSignatureHTML(getData());
+      const doc = `<!doctype html><html><head><meta charset="utf-8"><title>Signature</title></head><body>${html}</body></html>`;
+      const blob = new Blob([doc], {type:"text/html;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "email-signature.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Downloaded.");
+    }
+
+    // Photo -> base64
+    els.photoFile.addEventListener("change", async (e)=>{
+      const file = e.target.files?.[0];
+      if(!file) return;
+      try{
+        const dataUrl = await fileToDataURL(file);
+        photoDataUrl = await downscaleToSquare(dataUrl, 256, 0.86);
+        render();
+        showToast("Photo added.");
+      }catch{
+        showToast("Photo failed.");
+      }finally{
+        els.photoFile.value = "";
+      }
+    });
+
+    els.removePhoto.addEventListener("click", ()=>{
+      photoDataUrl = "";
+      render();
+      showToast("Photo removed.");
+    });
+
+    function fileToDataURL(file){
+      return new Promise((res, rej)=>{
+        const r = new FileReader();
+        r.onload = ()=>res(r.result);
+        r.onerror = rej;
+        r.readAsDataURL(file);
+      });
+    }
+
+    async function downscaleToSquare(dataUrl, size, quality){
+      try{
+        const img = await loadImg(dataUrl);
+        const canvas = document.createElement("canvas");
+        canvas.width = size; canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        const s = Math.min(img.width, img.height);
+        const sx = (img.width - s) / 2;
+        const sy = (img.height - s) / 2;
+        ctx.drawImage(img, sx, sy, s, s, 0, 0, size, size);
+        return canvas.toDataURL("image/jpeg", quality);
+      }catch{
+        return dataUrl;
+      }
+    }
+    function loadImg(src){
+      return new Promise((res, rej)=>{
+        const i = new Image();
+        i.onload = ()=>res(i);
+        i.onerror = rej;
+        i.src = src;
+      });
+    }
+
+    // Inputs -> render
+    [
+      els.template, els.accent,
+      els.logoUrl, els.website, els.name, els.title, els.company,
+      els.email, els.phone, els.mobile, els.address,
+      els.linkedin, els.twitter, els.ctaText, els.ctaUrl
+    ].forEach(el => el.addEventListener("input", render));
+
+    // Clear (X)
+    document.addEventListener("click", (e)=>{
+      const btn = e.target.closest(".clearBtn");
+      if(!btn) return;
+      const id = btn.getAttribute("data-clear");
+      const input = $(id);
+      if(input){
+        input.value = "";
+        input.dispatchEvent(new Event("input", {bubbles:true}));
+        input.focus();
+      }
+    });
+
+    // Actions
+    els.copyRichBtn.addEventListener("click", onCopySignature);
+    els.copyHtmlBtn.addEventListener("click", onCopySource);
+    els.downloadHtml.addEventListener("click", downloadHtmlFile);
+
+    els.howBtn.addEventListener("click", openModal);
+    els.closeModal.addEventListener("click", closeModal);
+    els.modal.addEventListener("click", (e)=>{ if(e.target === els.modal) closeModal(); });
+    document.addEventListener("keydown", (e)=>{ if(e.key === "Escape") closeModal(); });
+
+    els.switch.addEventListener("click", toggleDark);
+    els.switch.addEventListener("keydown", (e)=>{
+      if(e.key === "Enter" || e.key === " "){
+        e.preventDefault();
+        toggleDark();
+      }
+    });
+
+    els.fillDemo.addEventListener("click", ()=>{
+      els.template.value = "classic";
+      els.accent.value = "#9a6b4f";
+      els.logoUrl.value = "https://dummyimage.com/240x64/1f2328/ffffff.png&text=LOGO";
+      els.website.value = "https://example.com";
+      els.name.value = "Jane Doe";
+      els.title.value = "Product Designer";
+      els.company.value = "Company Inc.";
+      els.email.value = "jane@company.com";
+      els.phone.value = "+380 67 123 45 67";
+      els.mobile.value = "";
+      els.address.value = "Kyiv, Ukraine";
+      els.linkedin.value = "https://linkedin.com/in/janedoe";
+      els.twitter.value = "@janedoe";
+      els.ctaText.value = "Book a call";
+      els.ctaUrl.value = "https://cal.com/janedoe";
+      photoDataUrl = "";
+      render();
+      showToast("Demo filled.");
+    });
+
+    els.clearAll.addEventListener("click", ()=>{
+      [
+        els.logoUrl, els.website, els.name, els.title, els.company,
+        els.email, els.phone, els.mobile, els.address, els.linkedin,
+        els.twitter, els.ctaText, els.ctaUrl
+      ].forEach(i=> i.value="");
+      photoDataUrl = "";
+      render();
+      showToast("Cleared.");
+    });
+
+    // Init
+    setDarkPreview(false);
+    render();
+  </script>
+</body>
+</html>
